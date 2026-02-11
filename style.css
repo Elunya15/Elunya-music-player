@@ -1,0 +1,90 @@
+body {
+    margin: 0;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: linear-gradient(45deg, #ff9a9e 0%, #fad0c4 99%, #fad0c4 100%); /* 背景グラデーション */
+    font-family: 'Helvetica Neue', Arial, sans-serif;
+    transition: 0.5s;
+}
+
+.player-card {
+    background: rgba(255, 255, 255, 0.8);
+    backdrop-filter: blur(10px); /* 背景をぼかす */
+    padding: 30px;
+    border-radius: 30px;
+    box-shadow: 0 20px 50px rgba(0,0,0,0.1);
+    text-align: center;
+    width: 300px;
+}
+
+.disk-area img {
+    width: 150px;
+    height: 150px;
+    border-radius: 50%; /* 円形にする */
+    border: 5px solid #fff;
+    object-fit: cover;
+    animation: rotate 10s linear infinite; /* くるくる回す */
+}
+
+/* 画像を回転させるアニメーション */
+@keyframes rotate {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+}
+
+.info-area h1 { margin: 15px 0 5px; font-size: 24px; }
+.info-area p { color: #666; font-size: 14px; }
+
+.music-box {
+    background: #fff;
+    margin: 20px 0;
+    padding: 10px;
+    border-radius: 15px;
+}
+
+.song-title { font-weight: bold; color: #ff6b6b; }
+
+button {
+    background: #333;
+    color: white;
+    border: none;
+    padding: 10px 15px;
+    border-radius: 20px;
+    cursor: pointer;
+    margin: 5px;
+}
+
+button:hover { opacity: 0.8; }
+
+@keyframes flash {
+    0% { opacity: 0; transform: translateY(5px); }
+    100% { opacity: 1; transform: translateY(0); }
+}
+
+.song-title {
+    font-weight: bold;
+    color: #ff6b6b;
+    display: inline-block; /* アニメーションのために必要 */
+}
+
+.music-box {
+    word-wrap: break-word;       /* 古いブラウザ用 */
+    overflow-wrap: break-word;    /* 長い単語を途中で改行する */
+}
+
+#youtube-link {
+    display: block;              /* ボタンのように独立した行にする */
+    word-break: break-all;       /* リンクが長くても枠内で折り返す */
+    margin: 10px 0;
+}
+
+/* サムネイル画像 */
+#youtube-thumb {
+    width: 100%;
+    max-width: 300px; /* 大きくなりすぎないように制限 */
+    margin: 10px auto;
+    border-radius: 8px;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+}
